@@ -1,5 +1,6 @@
 import clsx from 'clsx';
 import React from "react";
+import { formatCurrency } from "@/utils/formatCurrency.ts";
 
 interface AccountCardProps {
     name: string;
@@ -25,11 +26,8 @@ export const AccountCard = ({ name, balance, color,className, onClick, children 
                 <h4 className="text-zinc-200 fw-semibold mb-2">{name}</h4>
                 <div className="mt-auto">
                     <span className="label-small text-zinc-400">Saldo atual</span>
-                    <p className={clsx("fw-bold fs-5 mb-0", onClick ? 'text-zinc-900' : "text-purple") }>
-                        {onClick? name : balance.toLocaleString('pt-BR', {
-                            style: 'currency',
-                            currency: 'BRL'
-                        })}
+                    <p className="fw-bold fs-5 mb-0 text-purple">
+                        {formatCurrency(balance)}
                     </p>
                 </div>
             {children}

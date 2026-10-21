@@ -194,7 +194,7 @@ export const TransactionFormModal = ({ isOpen, onClose , transactionToEdit}: New
                     </div>
                 </div>
 
-                <div className="form-group mb-4">
+                <div className="form-group mb-3">
                     <label className="text-zinc-300 fw-bold mb-1 text-sm">Data</label>
                     <input
                         type="date"
@@ -202,6 +202,17 @@ export const TransactionFormModal = ({ isOpen, onClose , transactionToEdit}: New
                         className="form-control"
                     />
                     {errors.transactionDate && <span className="text-error">{errors.transactionDate.message}</span>}
+                </div>
+
+                <div className="form-group mb-4">
+                    <label className="text-zinc-300 fw-bold mb-1 text-sm">
+                        Comentário <span className="text-zinc-500 fw-normal">(opcional)</span>
+                    </label>
+                    <input
+                        {...register('comment')}
+                        className="form-control"
+                        placeholder="Observações adicionais..."
+                    />
                 </div>
 
                 <button

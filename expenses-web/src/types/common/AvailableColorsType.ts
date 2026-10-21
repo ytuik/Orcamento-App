@@ -1,4 +1,3 @@
-// @ts-ignore
 export enum AvailableColorsType {
     RED = "red",
     BLUE = "blue",

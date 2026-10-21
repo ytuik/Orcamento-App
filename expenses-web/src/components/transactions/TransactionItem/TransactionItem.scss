@@ -39,15 +39,15 @@ $color-delete-text: #f87171;
 
 
 
-    &.variant-purple {
-      border-left-color : $violet-600;
-      border-left-width : 4px;
-    }
-
-    &.variant-amber {
-      border-left-color : $amber-400;
-      border-left-width : 4px;
-    }
+    &.variant-purple { border-left-color: #8257e5; border-left-width: 4px; }
+    &.variant-red    { border-left-color: #f87171; border-left-width: 4px; }
+    &.variant-blue   { border-left-color: #60a5fa; border-left-width: 4px; }
+    &.variant-green  { border-left-color: #059669; border-left-width: 4px; }
+    &.variant-yellow { border-left-color: #fbbf24; border-left-width: 4px; }
+    &.variant-orange { border-left-color: #fd7e14; border-left-width: 4px; }
+    &.variant-pink   { border-left-color: #ec4899; border-left-width: 4px; }
+    &.variant-gray   { border-left-color: #71717a; border-left-width: 4px; }
+    &.variant-dark   { border-left-color: #3f3f46; border-left-width: 4px; }
   }
   .left-content {
     display: flex;

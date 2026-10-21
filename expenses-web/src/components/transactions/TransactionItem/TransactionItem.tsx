@@ -6,6 +6,7 @@ import type { CategoryDto } from "../../../types/categoryDto";
 import { getIconByKey } from "../../../utils/iconUtils.tsx";
 import type {AccountDto} from "../../../types/accountDto";
 import {Pencil, Trash2} from "lucide-react";
+import { formatCurrency } from "../../../utils/formatCurrency.ts";
 import './TransactionItem.scss';
 
 interface TransactionItemProps {
@@ -24,14 +25,11 @@ export const TransactionItem = memo(({ data, category, account, onEdit, onDelete
     const colorTheme = category?.color || (isIncome ? 'green' : 'red');
     const categoryName = category?.name || 'Sem categoria';
     const accountName = account?.name || 'Conta desconhecida';
-    const accountTheme = account?.id == 1 ? 'purple' : 'amber';
+    const accountTheme = account?.color || 'gray';
 
     const formattedDate = format(parseISO(data.transactionDate), "dd MMM", { locale: ptBR });
 
-    const formattedAmount = data.amount.toLocaleString('pt-BR', {
-        style: 'currency',
-        currency: 'BRL'
-    });
+    const formattedAmount = formatCurrency(data.amount);
 
     const [isExpanded, setIsExpanded] = useState(false);
     const handleClick = () => {

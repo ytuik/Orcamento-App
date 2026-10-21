@@ -9,6 +9,9 @@ import {
 } from "chart.js";
 import { useMemo, useRef} from "react";
 import {Doughnut} from "react-chartjs-2";
+import { formatCurrency } from "@/utils/formatCurrency.ts";
+
+ChartJS.register(ArcElement, Tooltip, Legend);
 
 interface MonthlySpendingChartProps {
     data: CategoryExpenseSummary[];
@@ -30,7 +33,6 @@ const CATEGORY_COLORS: Record<string, string> = {
 const catColorHexCode = (color: string) => CATEGORY_COLORS[color] || CATEGORY_COLORS.default;
 
 export const MonthlySpendingChart = ({data, searchByCategory} : MonthlySpendingChartProps) => {
-    ChartJS.register(ArcElement, Tooltip, Legend)
     const chartRef = useRef<ChartJS<"doughnut">>(null);
     const chartData : ChartData<'doughnut'> = useMemo(() =>{
         return { labels: data.map(item => item.name || 'Desconhecida'),
@@ -91,12 +93,7 @@ export const MonthlySpendingChart = ({data, searchByCategory} : MonthlySpendingC
                         const item = data[index];
                         if (!item) return '';
 
-                        const formattedValue = new Intl.NumberFormat("pt-BR", {
-                            style: "currency",
-                            currency: "BRL",
-                        }).format(item.amount);
-
-                        return `${formattedValue}`;
+                        return formatCurrency(item.amount);
                     },
                     footer: function (context: TooltipItem<"doughnut">[]) {
                         if (context.length > 0) {
