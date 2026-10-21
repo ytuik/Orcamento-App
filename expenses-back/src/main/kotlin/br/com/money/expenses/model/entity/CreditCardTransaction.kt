@@ -14,7 +14,7 @@ data class CreditCardTransaction (
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "credit_card_id", nullable = false)
-    val creditCardCard: CreditCard,
+    val creditCardId: CreditCard,
 
     @Column(nullable = false)
     val description: String,
