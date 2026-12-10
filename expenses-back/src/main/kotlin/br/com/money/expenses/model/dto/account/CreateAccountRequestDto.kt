@@ -2,7 +2,7 @@ package br.com.money.expenses.model.dto.account
 
 import com.fasterxml.jackson.annotation.JsonProperty
 
-data class CreateAccountRequestDto (
+data class CreateAccountRequestDto(
     @get:JsonProperty("name")
     val name: String,
     @get:JsonProperty("balance")

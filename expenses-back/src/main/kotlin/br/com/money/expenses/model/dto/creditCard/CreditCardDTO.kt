@@ -3,7 +3,7 @@ package br.com.money.expenses.model.dto.creditCard
 import br.com.money.expenses.model.entity.CreditCard
 import com.fasterxml.jackson.annotation.JsonProperty
 
-data class CreditCardDTO (
+data class CreditCardDTO(
     @get:JsonProperty("id")
     val id: Long,
     @get:JsonProperty("name")
@@ -24,16 +24,17 @@ data class CreditCardDTO (
     val createdAt: String
 ) {
     companion object {
-        fun fromModel(card: CreditCard) = CreditCardDTO(
-            id = card.id,
-            name = card.name,
-            color = card.color,
-            iconKey = card.iconKey,
-            limit = card.limit,
-            closingDay = card.closingDay,
-            dueDate = card.dueDate,
-            isActive = card.isActive,
-            createdAt = card.createdAt.toString()
-        )
+        fun fromModel(card: CreditCard) =
+            CreditCardDTO(
+                id = card.id,
+                name = card.name,
+                color = card.color,
+                iconKey = card.iconKey,
+                limit = card.limit,
+                closingDay = card.closingDay,
+                dueDate = card.dueDate,
+                isActive = card.isActive,
+                createdAt = card.createdAt.toString()
+            )
     }
 }

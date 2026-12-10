@@ -6,9 +6,7 @@ import br.com.money.expenses.model.dto.transaction.TransactionDto
 import java.time.LocalDate
 
 interface TransactionService {
-    fun createTransaction(
-    transaction: CreateTransactionRequestDto
-    ): TransactionDto
+    fun createTransaction(transaction: CreateTransactionRequestDto): TransactionDto
 
     fun updateTransaction(
         id: Long,
@@ -32,6 +30,5 @@ interface TransactionService {
         startDate: LocalDate?,
         endDate: LocalDate?,
         description: String?
-    ) : List<TransactionDto>
-
+    ): List<TransactionDto>
 }

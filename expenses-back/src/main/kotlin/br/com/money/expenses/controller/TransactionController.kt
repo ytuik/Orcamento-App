@@ -10,15 +10,14 @@ import java.time.LocalDate
 
 @RestController
 @RequestMapping("/api/transaction")
-class TransactionController (
+class TransactionController(
     private val transactionService: TransactionService
-){
+) {
     @PostMapping
     fun createTransaction(
         @RequestBody
         request: CreateTransactionRequestDto
-    ) : TransactionDto {
-
+    ): TransactionDto {
         request.validate()
         return transactionService.createTransaction(request)
     }
@@ -26,8 +25,7 @@ class TransactionController (
     @GetMapping("/{id}")
     fun getTransactionById(
         @PathVariable id: Int
-    ) : TransactionDto {
-
+    ): TransactionDto {
         if (id <= 0) {
             throw IllegalArgumentException("Invalid transaction ID: $id")
         }
@@ -40,8 +38,7 @@ class TransactionController (
         @PathVariable id: Int,
         @RequestBody
         request: TransactionDto
-    ) : TransactionDto {
-
+    ): TransactionDto {
         if (id <= 0) {
             throw IllegalArgumentException("Invalid transaction ID: $id")
         }
@@ -62,7 +59,6 @@ class TransactionController (
     fun deleteTransaction(
         @PathVariable id: Int
     ) {
-
         if (id <= 0) {
             throw IllegalArgumentException("Invalid transaction ID: $id")
         }
@@ -77,11 +73,16 @@ class TransactionController (
         @RequestParam(required = false) type: String?,
         @RequestParam(required = false) startDate: LocalDate?,
         @RequestParam(required = false) endDate: LocalDate?,
-        @RequestParam(name = "searchTerms",required = false) search: String?
-    ) : List<TransactionDto> {
-        val transactionType = type?.let {
-            try { TransactionType.valueOf(it.uppercase()) } catch (e: Exception) { null }
-        }
+        @RequestParam(name = "searchTerms", required = false) search: String?
+    ): List<TransactionDto> {
+        val transactionType =
+            type?.let {
+                try {
+                    TransactionType.valueOf(it.uppercase())
+                } catch (e: Exception) {
+                    null
+                }
+            }
 
         return transactionService.findTransactionsFiltered(
             accountId = accountId,

@@ -9,8 +9,8 @@ import org.springframework.stereotype.Repository
 
 @Repository
 interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment, Long> {
-
-    @Query("""
+    @Query(
+        """
         SELECT ci FROM CreditCardInstallment ci
         JOIN ci.creditCardTransaction ct
         WHERE ct.creditCardCard.id = :creditCardId
@@ -18,14 +18,16 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
           AND ci.billingMonth = :month
           AND ct.isActive = true
         ORDER BY ci.billingYear, ci.billingMonth, ci.installmentNumber
-    """)
+    """
+    )
     fun findByCardAndBillingPeriod(
         @Param("creditCardId") creditCardId: Long,
         @Param("year") year: Int,
         @Param("month") month: Int
     ): List<CreditCardInstallment>
 
-    @Query("""
+    @Query(
+        """
         SELECT ci FROM CreditCardInstallment ci
         JOIN ci.creditCardTransaction ct
         WHERE ct.creditCardCard.id = :creditCardId
@@ -33,7 +35,8 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
           AND ci.billingMonth = :month
           AND ci.status       = :status
           AND ct.isActive     = true
-    """)
+    """
+    )
     fun findByCardAndBillingPeriodAndStatus(
         @Param("creditCardId") creditCardId: Long,
         @Param("year") year: Int,
@@ -42,11 +45,13 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
     ): List<CreditCardInstallment>
 
     @Modifying
-    @Query("""
+    @Query(
+        """
         UPDATE CreditCardInstallment ci
         SET ci.status = :status, ci.paidAt = CURRENT_DATE
         WHERE ci.id IN :ids
-    """)
+    """
+    )
     fun updateStatusByIds(
         @Param("ids") ids: List<Long>,
         @Param("status") status: Int

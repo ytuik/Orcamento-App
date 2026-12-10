@@ -8,24 +8,30 @@ import org.springframework.web.bind.annotation.*
 
 @RestController
 @RequestMapping("/api/credit-card")
-class CreditCardController(private val creditCardService: CreditCardService) {
-
+class CreditCardController(
+    private val creditCardService: CreditCardService
+) {
     @GetMapping
     fun getAll() = ResponseEntity.ok(creditCardService.getAllCreditCards())
 
     @GetMapping("/{id}")
-    fun getById(@PathVariable id: Long) =
-        ResponseEntity.ok(creditCardService.getCreditCardById(id))
+    fun getById(
+        @PathVariable id: Long
+    ) = ResponseEntity.ok(creditCardService.getCreditCardById(id))
 
     @PostMapping
-    fun create(@RequestBody request: CreateCreditCardRequestDTO) =
-        ResponseEntity.status(HttpStatus.CREATED).body(creditCardService.createCreditCard(request))
+    fun create(
+        @RequestBody request: CreateCreditCardRequestDTO
+    ) = ResponseEntity.status(HttpStatus.CREATED).body(creditCardService.createCreditCard(request))
 
     @PatchMapping("/{id}")
-    fun update(@PathVariable id: Long, @RequestBody request: CreateCreditCardRequestDTO) =
-        ResponseEntity.ok(creditCardService.updateCreditCard(id, request))
+    fun update(
+        @PathVariable id: Long,
+        @RequestBody request: CreateCreditCardRequestDTO
+    ) = ResponseEntity.ok(creditCardService.updateCreditCard(id, request))
 
     @PatchMapping("/{id}/deactivate")
-    fun deactivate(@PathVariable id: Long) =
-        ResponseEntity.ok(creditCardService.deleteCreditCard(id))
+    fun deactivate(
+        @PathVariable id: Long
+    ) = ResponseEntity.ok(creditCardService.deleteCreditCard(id))
 }

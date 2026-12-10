@@ -4,7 +4,7 @@ import br.com.money.expenses.enum.TransactionType
 import com.fasterxml.jackson.annotation.JsonProperty
 import java.time.LocalDate
 
-data class CreateTransactionRequestDto (
+data class CreateTransactionRequestDto(
     @get:JsonProperty("accountId")
     val accountId: Long,
     @get:JsonProperty("amount")

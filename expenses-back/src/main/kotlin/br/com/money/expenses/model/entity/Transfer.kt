@@ -10,18 +10,14 @@ data class Transfer(
     @Column(name = "id", nullable = false)
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     val id: Long,
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "origin_account_id", nullable = false)
     val originAccount: Account,
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destination_account_id", nullable = false)
     val destinationAccount: Account,
-
     val amount: Double,
     @Column(name = "transfer_date", nullable = false)
     val transferDate: LocalDate,
-
     val description: String?,
 )

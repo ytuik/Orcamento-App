@@ -3,7 +3,7 @@ package br.com.money.expenses.model.dto.category
 import br.com.money.expenses.enum.TransactionType
 import com.fasterxml.jackson.annotation.JsonProperty
 
-data class CreateCategoryRequest (
+data class CreateCategoryRequest(
     @get:JsonProperty("name")
     val name: String,
     @get:JsonProperty("iconKey")

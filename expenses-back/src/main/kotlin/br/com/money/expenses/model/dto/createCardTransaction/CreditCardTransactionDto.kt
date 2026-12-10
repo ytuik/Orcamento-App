@@ -15,8 +15,8 @@ data class CreditCardTransactionDto(
     val installments: List<CreditCardInstallmentDto>
 ) {
     companion object {
-        fun fromModel( transaction: CreditCardTransaction) : CreditCardTransactionDto {
-            return CreditCardTransactionDto(
+        fun fromModel(transaction: CreditCardTransaction): CreditCardTransactionDto =
+            CreditCardTransactionDto(
                 id = transaction.id,
                 description = transaction.description,
                 establishment = transaction.establishment,
@@ -27,6 +27,5 @@ data class CreditCardTransactionDto(
                 numberOfInstallments = transaction.numberOfInstallments,
                 installments = transaction.installments.map { CreditCardInstallmentDto.fromModel(it) }
             )
-        }
     }
 }

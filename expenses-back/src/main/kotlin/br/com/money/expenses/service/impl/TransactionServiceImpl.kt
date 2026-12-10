@@ -21,30 +21,29 @@ class TransactionServiceImpl(
     private val accountRepository: AccountRepository,
     private val categoryRepository: CategoryRepository
 ) : TransactionService {
+    override fun createTransaction(transaction: CreateTransactionRequestDto): TransactionDto {
+        val account =
+            accountRepository.findById(transaction.accountId).orElseThrow {
+                AccountNotFoundException(transaction.accountId)
+            }
 
-    override fun createTransaction(
-        transaction: CreateTransactionRequestDto
-    ): TransactionDto {
+        val category =
+            categoryRepository.findById(transaction.categoryId).orElseThrow {
+                CategoryNotFoundException(transaction.categoryId)
+            }
 
-        val account = accountRepository.findById(transaction.accountId).orElseThrow {
-            AccountNotFoundException(transaction.accountId)
-        }
-
-        val category = categoryRepository.findById(transaction.categoryId).orElseThrow {
-            CategoryNotFoundException(transaction.categoryId)
-        }
-
-        val newTransaction = transactionRepository.save(
-            Transaction(
-                account = account,
-                transactionAmount = transaction.amount,
-                transactionType = transaction.type.id,
-                transactionDate = transaction.transactionDate,
-                category = category,
-                description = transaction.description,
-                comment = transaction.comment
+        val newTransaction =
+            transactionRepository.save(
+                Transaction(
+                    account = account,
+                    transactionAmount = transaction.amount,
+                    transactionType = transaction.type.id,
+                    transactionDate = transaction.transactionDate,
+                    category = category,
+                    description = transaction.description,
+                    comment = transaction.comment
+                )
             )
-        )
 
         return TransactionDto.fromModel(newTransaction)
     }
@@ -59,49 +58,51 @@ class TransactionServiceImpl(
         categoryId: Long,
         comment: String?
     ): TransactionDto {
-        val existingTransaction = transactionRepository.findById(id).orElseThrow {
-            TransactionNotFoundException(id)
-        }
+        val existingTransaction =
+            transactionRepository.findById(id).orElseThrow {
+                TransactionNotFoundException(id)
+            }
 
-        val account = accountRepository.findById(accountId).orElseThrow {
-            AccountNotFoundException(accountId)
-        }
+        val account =
+            accountRepository.findById(accountId).orElseThrow {
+                AccountNotFoundException(accountId)
+            }
 
-        val category = categoryRepository.findById(categoryId).orElseThrow {
-            CategoryNotFoundException(categoryId)
-        }
+        val category =
+            categoryRepository.findById(categoryId).orElseThrow {
+                CategoryNotFoundException(categoryId)
+            }
 
-        if(accountId != existingTransaction.account.id) {
-            throw AccountNotFoundException(accountId)
-        }
-
-        val updatedTransaction = transactionRepository.save(
-            existingTransaction.copy(
-                account = account,
-                transactionAmount = amount,
-                transactionType = transactionType.id,
-                transactionDate = transactionDate ?: existingTransaction.transactionDate,
-                category = category ?: existingTransaction.category,
-                description = description,
-                comment = comment,
-                updatedAt = Instant.now()
+        val updatedTransaction =
+            transactionRepository.save(
+                existingTransaction.copy(
+                    account = account,
+                    transactionAmount = amount,
+                    transactionType = transactionType.id,
+                    transactionDate = transactionDate ?: existingTransaction.transactionDate,
+                    category = category,
+                    description = description,
+                    comment = comment,
+                    updatedAt = Instant.now()
+                )
             )
-        )
 
         return TransactionDto.fromModel(updatedTransaction)
     }
 
     override fun deleteTransaction(id: Long) {
-        val existingTransaction = transactionRepository.findById(id).orElseThrow {
-            IllegalArgumentException("Transaction with id $id not found")
-        }
+        val existingTransaction =
+            transactionRepository.findById(id).orElseThrow {
+                TransactionNotFoundException(id)
+            }
         transactionRepository.delete(existingTransaction)
     }
 
     override fun getTransactionById(id: Long): TransactionDto {
-        val transaction = transactionRepository.findById(id).orElseThrow {
-            IllegalArgumentException("Transaction with id $id not found")
-        }
+        val transaction =
+            transactionRepository.findById(id).orElseThrow {
+                TransactionNotFoundException(id)
+            }
 
         return TransactionDto.fromModel(transaction)
     }
@@ -114,14 +115,15 @@ class TransactionServiceImpl(
         endDate: LocalDate?,
         description: String?
     ): List<TransactionDto> {
-        val transactions = transactionRepository.findTransactionsFiltered(
-            accountId,
-            categoryId,
-            type?.id,
-            startDate,
-            endDate,
-            description?.lowercase()
-        )
+        val transactions =
+            transactionRepository.findTransactionsFiltered(
+                accountId,
+                categoryId,
+                type?.id,
+                startDate,
+                endDate,
+                description?.lowercase()
+            )
 
         return transactions.map {
             TransactionDto.fromModel(it)

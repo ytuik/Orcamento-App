@@ -1,4 +1,4 @@
-package br.com.money.expenses.controller;
+package br.com.money.expenses.controller
 
 import br.com.money.expenses.model.dto.category.CategoryDto
 import br.com.money.expenses.model.dto.category.CreateCategoryRequest
@@ -14,14 +14,14 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @RequestMapping("/api/category")
-class CategoryController (
+class CategoryController(
     private val categoryService: CategoryService
-){
+) {
     @PostMapping
     fun createCategory(
         @RequestBody
         request: CreateCategoryRequest
-    ) : CategoryDto {
+    ): CategoryDto {
         request.validate()
         return categoryService.createCategory(request)
     }
@@ -31,27 +31,18 @@ class CategoryController (
         @PathVariable id: Long,
         @RequestBody
         request: CategoryDto
-        ) : CategoryDto {
-
-        return categoryService.updateCategory(id, request)
-    }
+    ): CategoryDto = categoryService.updateCategory(id, request)
 
     @GetMapping
-    fun getAllCategories() : List<CategoryDto> {
-        return categoryService.getAllCategories()
-    }
+    fun getAllCategories(): List<CategoryDto> = categoryService.getAllCategories()
 
     @GetMapping("/type/{type}")
     fun getCategoriesByType(
         @PathVariable type: Int
-    ) : List<CategoryDto> {
-        return categoryService.getCategoriesByType(type)
-    }
+    ): List<CategoryDto> = categoryService.getCategoriesByType(type)
 
     @PatchMapping("/{id}/deactivate")
     fun deactivateCategory(
         @PathVariable id: Long
-    ) : CategoryDto {
-        return categoryService.deactivateCategory(id)
-    }
+    ): CategoryDto = categoryService.deactivateCategory(id)
 }

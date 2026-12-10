@@ -1,6 +1,6 @@
 package br.com.money.expenses.model.dto.creditCard
 
-data class CreateCreditCardRequestDTO (
+data class CreateCreditCardRequestDTO(
     val name: String,
     val color: String,
     val iconKey: String,

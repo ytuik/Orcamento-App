@@ -1,22 +1,22 @@
-//package br.com.money.expenses.config
+// package br.com.money.expenses.config
 //
-//import br.com.money.expenses.enum.TransactionType
-//import br.com.money.expenses.model.entity.Account
-//import br.com.money.expenses.model.entity.Category
-//import br.com.money.expenses.model.entity.Transaction
-//import br.com.money.expenses.repository.AccountRepository
-//import br.com.money.expenses.repository.CategoryRepository
-//import br.com.money.expenses.repository.TransactionRepository
-//import org.springframework.boot.CommandLineRunner
-//import org.springframework.stereotype.Component
-//import java.time.LocalDate
+// import br.com.money.expenses.enum.TransactionType
+// import br.com.money.expenses.model.entity.Account
+// import br.com.money.expenses.model.entity.Category
+// import br.com.money.expenses.model.entity.Transaction
+// import br.com.money.expenses.repository.AccountRepository
+// import br.com.money.expenses.repository.CategoryRepository
+// import br.com.money.expenses.repository.TransactionRepository
+// import org.springframework.boot.CommandLineRunner
+// import org.springframework.stereotype.Component
+// import java.time.LocalDate
 //
-//@Component
-//class MockDataLoader(
+// @Component
+// class MockDataLoader(
 //    private val accountRepository: AccountRepository,
 //    private val transactionRepository: TransactionRepository,
 //    private val categoryRepository: CategoryRepository
-//) : CommandLineRunner {
+// ) : CommandLineRunner {
 //    override fun run(vararg args: String?) {
 //        // Create mock accounts
 //
@@ -163,4 +163,4 @@
 //
 //        transactionRepository.saveAll(transactions)
 //    }
-//}
+// }

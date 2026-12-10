@@ -3,7 +3,7 @@ package br.com.money.expenses.model.dto.account
 import br.com.money.expenses.model.entity.Account
 import com.fasterxml.jackson.annotation.JsonProperty
 
-data class AccountDto (
+data class AccountDto(
     @get:JsonProperty("id")
     val id: Long,
     @get:JsonProperty("name")
@@ -20,8 +20,11 @@ data class AccountDto (
     val updatedAt: String?
 ) {
     companion object {
-        fun fromModel(account: Account, currentBalance: Double): AccountDto {
-            return AccountDto(
+        fun fromModel(
+            account: Account,
+            currentBalance: Double
+        ): AccountDto =
+            AccountDto(
                 id = account.id,
                 name = account.name,
                 color = account.color,
@@ -30,6 +33,5 @@ data class AccountDto (
                 createdAt = account.createdAt.toString(),
                 updatedAt = account.updatedAt.toString()
             )
-        }
     }
 }

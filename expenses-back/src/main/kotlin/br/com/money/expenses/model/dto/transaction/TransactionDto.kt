@@ -14,8 +14,8 @@ data class TransactionDto(
     val comment: String?
 ) {
     companion object {
-        fun fromModel(transaction: Transaction): TransactionDto {
-            return TransactionDto(
+        fun fromModel(transaction: Transaction): TransactionDto =
+            TransactionDto(
                 id = transaction.id,
                 accountId = transaction.account.id,
                 amount = transaction.transactionAmount,
@@ -25,6 +25,5 @@ data class TransactionDto(
                 description = transaction.description,
                 comment = transaction.comment
             )
-        }
     }
 }

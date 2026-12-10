@@ -14,15 +14,14 @@ import org.springframework.web.bind.annotation.RestController
 
 @RestController
 @RequestMapping("/api/account")
-class AccountController (
-    private val accountService : AccountService
-){
+class AccountController(
+    private val accountService: AccountService
+) {
     @PostMapping
     fun createAccount(
         @RequestBody
         request: CreateAccountRequestDto
-    ) : AccountDto {
-
+    ): AccountDto {
         request.validate()
         return accountService.createAccount(
             request.name,
@@ -38,14 +37,12 @@ class AccountController (
     }
 
     @GetMapping
-    fun getAllAccounts() : List<AccountDto> {
-        return accountService.getAllAccounts()
-    }
+    fun getAllAccounts(): List<AccountDto> = accountService.getAllAccounts()
 
     @GetMapping("/{id}")
     fun getAccountById(
         @PathVariable id: Long
-    ) : AccountDto {
+    ): AccountDto {
         if (id <= 0L) {
             throw IllegalArgumentException("Invalid account ID: $id")
         }
@@ -56,7 +53,7 @@ class AccountController (
     @PatchMapping("/{id}/deactivate")
     fun deactivateAccount(
         @PathVariable id: Long
-    ) : AccountDto {
+    ): AccountDto {
         if (id <= 0L) {
             throw IllegalArgumentException("Invalid account ID: $id")
         }
@@ -68,7 +65,7 @@ class AccountController (
     fun editAccount(
         @PathVariable id: Long,
         @RequestBody request: AccountDto
-    ) : AccountDto {
+    ): AccountDto {
         if (id <= 0L) {
             throw IllegalArgumentException("Invalid account ID: $id")
         }
@@ -79,21 +76,19 @@ class AccountController (
     @PatchMapping("/{id}/balance")
     fun updateBaseAmount(
         @PathVariable id: Long,
-        @RequestBody newBalance : Double
-    ) : AccountDto {
+        @RequestBody newBalance: Double
+    ): AccountDto {
         if (id <= 0L) {
             throw IllegalArgumentException("Invalid account ID: $id")
         }
 
         if (newBalance < 0.0) {
-            throw IllegalArgumentException("Balance cannot be negative: ${newBalance}")
+            throw IllegalArgumentException("Balance cannot be negative: $newBalance")
         }
 
         return accountService.updateBaseAmount(id, newBalance)
     }
 
     @GetMapping("/health")
-    fun healthCheck(): String {
-        return "Account Service is up and running!"
-    }
+    fun healthCheck(): String = "Account Service is up and running!"
 }
