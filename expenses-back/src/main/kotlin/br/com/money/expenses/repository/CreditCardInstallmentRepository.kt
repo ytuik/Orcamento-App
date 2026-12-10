@@ -13,7 +13,7 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
         """
         SELECT ci FROM CreditCardInstallment ci
         JOIN ci.creditCardTransaction ct
-        WHERE ct.creditCardCard.id = :creditCardId
+        WHERE ct.creditCardId = :creditCardId
           AND ci.billingYear  = :year
           AND ci.billingMonth = :month
           AND ct.isActive = true
@@ -30,7 +30,7 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
         """
         SELECT ci FROM CreditCardInstallment ci
         JOIN ci.creditCardTransaction ct
-        WHERE ct.creditCardCard.id = :creditCardId
+        WHERE ct.creditCardId = :creditCardId
           AND ci.billingYear  = :year
           AND ci.billingMonth = :month
           AND ci.status       = :status
@@ -56,4 +56,6 @@ interface CreditCardInstallmentRepository : JpaRepository<CreditCardInstallment,
         @Param("ids") ids: List<Long>,
         @Param("status") status: Int
     )
+
+    fun findByCreditCardTransactionId(creditCardTransactionId: Long): List<CreditCardInstallment>
 }

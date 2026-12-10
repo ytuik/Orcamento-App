@@ -1,4 +1,4 @@
-package br.com.money.expenses.model.dto.createCardTransaction
+package br.com.money.expenses.model.dto.creditCardTransaction
 
 import br.com.money.expenses.model.dto.creditCard.CreditCardInstallmentDto
 import br.com.money.expenses.model.entity.CreditCardTransaction

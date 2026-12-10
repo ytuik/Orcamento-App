@@ -5,7 +5,15 @@ import br.com.money.expenses.model.dto.transaction.CreateTransactionRequestDto
 import br.com.money.expenses.model.dto.transaction.CreateTransactionRequestDto.Companion.validate
 import br.com.money.expenses.model.dto.transaction.TransactionDto
 import br.com.money.expenses.service.TransactionService
-import org.springframework.web.bind.annotation.*
+import org.springframework.web.bind.annotation.DeleteMapping
+import org.springframework.web.bind.annotation.GetMapping
+import org.springframework.web.bind.annotation.PatchMapping
+import org.springframework.web.bind.annotation.PathVariable
+import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.RequestBody
+import org.springframework.web.bind.annotation.RequestMapping
+import org.springframework.web.bind.annotation.RequestParam
+import org.springframework.web.bind.annotation.RestController
 import java.time.LocalDate
 
 @RestController
@@ -24,18 +32,18 @@ class TransactionController(
 
     @GetMapping("/{id}")
     fun getTransactionById(
-        @PathVariable id: Int
+        @PathVariable id: Long
     ): TransactionDto {
         if (id <= 0) {
             throw IllegalArgumentException("Invalid transaction ID: $id")
         }
 
-        return transactionService.getTransactionById(id.toLong())
+        return transactionService.getTransactionById(id)
     }
 
     @PatchMapping("/{id}/update")
     fun updateTransaction(
-        @PathVariable id: Int,
+        @PathVariable id: Long,
         @RequestBody
         request: TransactionDto
     ): TransactionDto {
@@ -44,7 +52,7 @@ class TransactionController(
         }
 
         return transactionService.updateTransaction(
-            id = id.toLong(),
+            id = id,
             accountId = request.accountId,
             amount = request.amount,
             transactionType = request.type,
@@ -57,7 +65,7 @@ class TransactionController(
 
     @DeleteMapping("/{id}/delete")
     fun deleteTransaction(
-        @PathVariable id: Int
+        @PathVariable id: Long
     ) {
         if (id <= 0) {
             throw IllegalArgumentException("Invalid transaction ID: $id")

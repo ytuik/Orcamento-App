@@ -3,6 +3,7 @@ package br.com.money.expenses.handler
 import br.com.money.expenses.exceptions.AccountNotFoundException
 import br.com.money.expenses.exceptions.CategoryNotFoundException
 import br.com.money.expenses.exceptions.CreditCardNotFoundException
+import br.com.money.expenses.exceptions.CreditCardTransactionNotFoundException
 import br.com.money.expenses.exceptions.TransactionNotFoundException
 import org.springframework.http.HttpStatus
 import org.springframework.http.ResponseEntity
@@ -55,6 +56,20 @@ class ExceptionHandler {
                 .builder(ex, HttpStatus.NOT_FOUND, "CARD_NOT_FOUND")
                 .build()
 
-        return ResponseEntity.ok(errorResponse)
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(errorResponse)
+    }
+
+    @ExceptionHandler(CreditCardTransactionNotFoundException::class)
+    fun handleCreditCardTransactionNotFoundException(ex: CreditCardTransactionNotFoundException): ResponseEntity<ErrorResponse> {
+        val errorResponse =
+            ErrorResponse
+                .builder(ex, HttpStatus.NOT_FOUND, "CARD_TRANSACTION_NOT_FOUND")
+                .build()
+
+        return ResponseEntity
+            .status(HttpStatus.NOT_FOUND)
+            .body(errorResponse)
     }
 }

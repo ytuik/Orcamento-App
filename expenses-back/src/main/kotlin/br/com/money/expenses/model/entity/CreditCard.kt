@@ -1,6 +1,13 @@
 package br.com.money.expenses.model.entity
 
-import jakarta.persistence.*
+import jakarta.persistence.CascadeType
+import jakarta.persistence.Column
+import jakarta.persistence.Entity
+import jakarta.persistence.GeneratedValue
+import jakarta.persistence.GenerationType
+import jakarta.persistence.Id
+import jakarta.persistence.OneToMany
+import jakarta.persistence.Table
 import java.time.Instant
 
 @Entity
@@ -26,7 +33,3 @@ data class CreditCard(
     @OneToMany(mappedBy = "creditCardId", cascade = [CascadeType.ALL])
     val transactions: List<CreditCardTransaction> = emptyList(),
 )
-
-// Adicionar um quadro quais escalas e o objetivo geral de cada uma e o ponto de corte
-// antes de comecar os subtopicos colocar um diagrama geral no que foi feito no trabalho
-// um fluxograma dos servicos

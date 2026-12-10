@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository
 
 @Repository
 interface CreditCardTransactionRepository : JpaRepository<CreditCardTransaction, Long> {
-    fun findByCreditCardCardIdAndIsActiveTrue(creditCardId: Long): List<CreditCardTransaction>
+    fun findByCreditCardIdAndIsActiveTrue(creditCardId: Long): List<CreditCardTransaction>
 }
